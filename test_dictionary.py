@@ -71,20 +71,20 @@ class TestDictionary(TestCase):
 
     self.assertTrue(dictA == dictB)
 
-  def test_equality_reflects_changs(self):
+  def test_equality_reflects_changes(self):
     dictA: dict = {KEY1: 'value1', KEY2: 'value2'}
     dictB: dict = {}
 
-    self.assertNotEquals(dictA, dictB)
+    self.assertNotEqual(dictA, dictB)
 
     dictB[KEY1] = 'value1'
-    self.assertNotEquals(dictA, dictB)
+    self.assertNotEqual(dictA, dictB)
 
     dictB[KEY2] = 'value2'
     self.assertEqual(dictA, dictB)
 
     dictA[KEY3] = 'value3'
-    self.assertNotEquals(dictA, dictB)
+    self.assertNotEqual(dictA, dictB)
 
     dictA.pop(KEY3)
     self.assertEqual(dictA, dictB)
@@ -93,10 +93,10 @@ class TestDictionary(TestCase):
     dictA: dict = {KEY1: 'value1', KEY2: 'value2'}
     dictB: dict = {KEY1: 'value3', KEY2: 'value4'}
 
-    self.assertNotEquals(dictA, dictB)
+    self.assertNotEqual(dictA, dictB)
 
     dictB[KEY1] = 'value1'
-    self.assertNotEquals(dictA, dictB)
+    self.assertNotEqual(dictA, dictB)
 
     dictB[KEY2] = 'value2'
     self.assertEqual(dictA, dictB)
@@ -106,4 +106,4 @@ class TestDictionary(TestCase):
     dictB: dict = {KEY1: 'value3', KEY2: 'value4'}
 
     self.assertEqual(dictA.keys(), dictB.keys())
-    self.assertNotEquals(dictA, dictB)
+    self.assertNotEqual(dictA, dictB)
